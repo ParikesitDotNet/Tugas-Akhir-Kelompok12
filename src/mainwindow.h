@@ -57,29 +57,17 @@ public:
     ~MainWindow();
 
 private slots:
-
     void on_btnItemSave_clicked();
-
     void on_btnItemUpdate_clicked();
-
     void on_btnItemOut_clicked();
-
     void on_btnItemRemove_clicked();
-
     void on_inputKode_textChanged(const QString &arg1);
-
     void on_inputNama_textChanged(const QString &arg1);
-
     void on_inputKategori_currentIndexChanged(int index);
-
     void on_inputStok_valueChanged(int arg1);
-
     void on_inputHarga_valueChanged(int arg1);
-
     void on_inputExpired_dateChanged(const QDate &date);
-
     void on_tabelObat_cellClicked(int row, int column);
-
     void on_tabelObat_itemSelectionChanged();
 
 private:
