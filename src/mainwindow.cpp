@@ -66,10 +66,11 @@ void MainWindow::fillObatTable()
         ui->tabelObat->setItem(i, 2, new QTableWidgetItem(outputObat));
         ui->tabelObat->setItem(i, 3, new QTableWidgetItem(QString::number(listObatData[i].stok)));
         ui->tabelObat->setItem(i, 4, new QTableWidgetItem(QString::number(listObatData[i].harga)));
-        ui->tabelObat->setItem(i, 5, new QTableWidgetItem(listObatData[i].expired_date.toString("dd-MM-yyyy")));
-        ui->tabelObat->setItem(i, 6, new QTableWidgetItem(stateObat));
+        ui->tabelObat->setItem(i, 5, new QTableWidgetItem(listObatData[i].created_at.toString("dd/MM/yyyy hh:mm:ss")));
+        ui->tabelObat->setItem(i, 6, new QTableWidgetItem(listObatData[i].expired_date.toString("dd/MM/yyyy")));
+        ui->tabelObat->setItem(i, 7, new QTableWidgetItem(stateObat));
 
-        QTableWidgetItem *item = ui->tabelObat->item(i, 6);
+        QTableWidgetItem *item = ui->tabelObat->item(i, 7);
         if (item)
         {
             QFont font = item->font();
@@ -225,6 +226,38 @@ void MainWindow::on_tabelObat_cellClicked(int row, int column)
     ui->inputExpired->setDate(data.expired_date);
 
     validateItemForm();
+}
+
+// Sort By Dropdown Menu
+void MainWindow::on_inputSortBy_currentIndexChanged(int idx)
+{
+    switch (static_cast<SORT_BY>(idx))
+    {
+    case Default:
+        sortDefault(listObatData);
+        break;
+
+    case Asc_Expired:
+        sortExpiredAsc(listObatData);
+        break;
+
+    case Dsc_Expired:
+        sortExpiredDsc(listObatData);
+        break;
+
+    default:
+        sortDefault(listObatData);
+        break;
+    }
+
+    // Debug
+    for (size_t i = 0; i < listObatData.length(); i++)
+    {
+        ObatData x = listObatData[i];
+        qDebug() << x.kode << x.expired_date << x.created_at;
+    }
+
+    fillObatTable();
 }
 
 // Input Forms
