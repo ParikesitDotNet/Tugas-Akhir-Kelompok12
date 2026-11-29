@@ -66,10 +66,11 @@ void MainWindow::fillObatTable()
         ui->tabelObat->setItem(i, 2, new QTableWidgetItem(outputObat));
         ui->tabelObat->setItem(i, 3, new QTableWidgetItem(QString::number(listObatData[i].stok)));
         ui->tabelObat->setItem(i, 4, new QTableWidgetItem(QString::number(listObatData[i].harga)));
-        ui->tabelObat->setItem(i, 5, new QTableWidgetItem(listObatData[i].expired_date.toString("dd-MM-yyyy")));
-        ui->tabelObat->setItem(i, 6, new QTableWidgetItem(stateObat));
+        ui->tabelObat->setItem(i, 5, new QTableWidgetItem(listObatData[i].created_at.toString("dd/MM/yyyy hh:mm:ss")));
+        ui->tabelObat->setItem(i, 6, new QTableWidgetItem(listObatData[i].expired_date.toString("dd/MM/yyyy")));
+        ui->tabelObat->setItem(i, 7, new QTableWidgetItem(stateObat));
 
-        QTableWidgetItem *item = ui->tabelObat->item(i, 6);
+        QTableWidgetItem *item = ui->tabelObat->item(i, 7);
         if (item)
         {
             QFont font = item->font();

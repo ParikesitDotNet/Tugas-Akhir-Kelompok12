@@ -390,6 +390,11 @@ QPushButton:disabled{
            </column>
            <column>
             <property name="text">
+             <string>Tanggal Ditambahkan</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
              <string>Tanggal Kedaluarsa</string>
             </property>
            </column>
