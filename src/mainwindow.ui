@@ -304,6 +304,55 @@ QPushButton:disabled{
         </property>
         <layout class="QVBoxLayout" name="verticalLayoutTabel">
          <item>
+          <layout class="QHBoxLayout" name="horizontalLayoutOptions">
+           <item>
+            <spacer name="horizontalSpacer">
+             <property name="orientation">
+              <enum>Qt::Orientation::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>30</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblSortBy">
+             <property name="text">
+              <string>Urutkan Berdasarkan: </string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="inputSortBy">
+             <property name="minimumSize">
+              <size>
+               <width>120</width>
+               <height>0</height>
+              </size>
+             </property>
+             <item>
+              <property name="text">
+               <string>Default</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Kedaluarsa (Terdekat)</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Kedaluarsa (Terjauh)</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
           <widget class="QTableWidget" name="tabelObat">
            <property name="editTriggers">
             <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
