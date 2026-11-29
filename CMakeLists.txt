@@ -23,6 +23,7 @@ set(PROJECT_SOURCES
     src/utils/inputData.cpp
     src/utils/time.cpp
     src/utils/modalDialog.cpp
+    src/utils/sortData.cpp
 )
 
 qt_standard_project_setup()

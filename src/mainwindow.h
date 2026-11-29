@@ -31,6 +31,13 @@ enum MODAL_TYPE
     Danger
 };
 
+enum SORT_BY
+{
+    Default,
+    Asc_Expired,
+    Dsc_Expired
+};
+
 struct ObatData
 {
     QString kode;
@@ -39,6 +46,7 @@ struct ObatData
     unsigned int stok;
     unsigned int harga;
     QDate expired_date;
+    QDateTime created_at = QDateTime::currentDateTime();
 };
 
 QT_BEGIN_NAMESPACE
@@ -69,6 +77,7 @@ private slots:
     void on_inputExpired_dateChanged(const QDate &date);
     void on_tabelObat_cellClicked(int row, int column);
     void on_tabelObat_itemSelectionChanged();
+    void on_inputSortBy_currentIndexChanged(int idx);
 
 private:
     Ui::MainWindow *ui;
@@ -82,6 +91,10 @@ private:
 
     void showModal(MODAL_TYPE m, QString msg);
     bool confimModal(QString title, QString msg);
+
+    void sortDefault(QVector<ObatData> &data);
+    void sortExpiredAsc(QVector<ObatData> &data);
+    void sortExpiredDsc(QVector<ObatData> &data);
 
     OBAT_STATE compareTime(const QDate &dateInput) const;
     QVector<ObatData> listObatData;

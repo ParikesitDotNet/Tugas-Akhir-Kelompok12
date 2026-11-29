@@ -227,6 +227,38 @@ void MainWindow::on_tabelObat_cellClicked(int row, int column)
     validateItemForm();
 }
 
+// Sort By Dropdown Menu
+void MainWindow::on_inputSortBy_currentIndexChanged(int idx)
+{
+    switch (static_cast<SORT_BY>(idx))
+    {
+    case Default:
+        sortDefault(listObatData);
+        break;
+
+    case Asc_Expired:
+        sortExpiredAsc(listObatData);
+        break;
+
+    case Dsc_Expired:
+        sortExpiredDsc(listObatData);
+        break;
+
+    default:
+        sortDefault(listObatData);
+        break;
+    }
+
+    // Debug
+    for (size_t i = 0; i < listObatData.length(); i++)
+    {
+        ObatData x = listObatData[i];
+        qDebug() << x.kode << x.expired_date << x.created_at;
+    }
+
+    fillObatTable();
+}
+
 // Input Forms
 void MainWindow::on_inputKode_textChanged(const QString &arg1)
 {
