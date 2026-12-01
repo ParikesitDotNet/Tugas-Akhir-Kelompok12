@@ -8,5 +8,13 @@ Proyek ini dibuat sebagai Tugas Akhir Semester 1 Algoritma dan Pemrograman.
 
 ## 💻 Teknologi yang Digunakan
 
-- **Bahasa Pemrograman:** C++ (C++17)
-- **Framework Antarmuka (GUI):** Qt Widgets (Qt 6)
+- **Code Editor:** Visual Studio Code
+- **Framework Antarmuka (GUI):** Qt Widgets (Qt 6) dan Qt Designer
+
+---
+
+## 📕 Bahasa Pemrograman
+
+- C++
+- CMake
+- XML (UI)
