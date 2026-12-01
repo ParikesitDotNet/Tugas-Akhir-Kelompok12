@@ -10,11 +10,3 @@ Proyek ini dibuat sebagai Tugas Akhir Semester 1 Algoritma dan Pemrograman.
 
 - **Bahasa Pemrograman:** C++ (C++17)
 - **Framework Antarmuka (GUI):** Qt Widgets (Qt 6)
-
----
-
-## 👥 Anggota Kelompok
-
-- Muhammad Finou Khoirunafa
-- Yojanna Parikesit
-- Zhafir Nuuruddin Hibatullah
